@@ -1,0 +1,98 @@
+import axios from 'axios'
+
+// In dev: vite proxy forwards /api → localhost:8000
+// In production build: VITE_API_URL points to the HF Space
+const BASE = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : '/api'
+
+const api = axios.create({
+  baseURL: BASE,
+  timeout: 120_000,
+})
+
+// ── Types matching the new categorical dataset ─────────────────────────────
+
+export interface DataSummary {
+  total_rows: number
+  // Screen time distribution
+  screen_time_distribution: Array<{ range: string; count: number; pct: number }>
+  // Breakdowns by category
+  age_group_dist:    Array<{ name: string; count: number }>
+  gender_dist:       Array<{ name: string; count: number }>
+  device_dist:       Array<{ name: string; count: number }>
+  app_category_dist: Array<{ name: string; count: number }>
+  activity_dist:     Array<{ name: string; count: number }>
+  period_dist:       Array<{ name: string; count: number }>
+  occupation_dist:   Array<{ name: string; count: number }>
+  education_dist:    Array<{ name: string; count: number }>
+  // Cross-tabs
+  screen_time_by_age:        Array<{ age: string; avg_score: number }>
+  screen_time_by_occupation: Array<{ occupation: string; high_pct: number }>
+  // Top facts
+  top_age_group:    string
+  top_device:       string
+  top_app_category: string
+  top_period:       string
+  pct_high_usage:   number   // % with >8h screen time
+  pct_entertainment: number  // % primarily entertainment
+}
+
+export interface StoryResponse {
+  story: string
+  type: 'basic' | 'agentic'
+}
+
+export interface AgenticStoryResponse {
+  story: string
+  quality_score: number
+  iterations: number
+  agent_trace: AgentStep[]
+  metadata: Record<string, unknown>
+}
+
+export interface AgentStep {
+  agent: string
+  status: 'completed' | 'running' | 'pending'
+  output_preview: string
+  duration_ms: number
+}
+
+// ── API calls ──────────────────────────────────────────────────────────────
+
+export async function uploadCSV(file: File): Promise<{ dataset_id: string; message: string }> {
+  const form = new FormData()
+  form.append('file', file)
+  const res = await api.post('/upload', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+  return res.data
+}
+
+export async function fetchSummary(datasetId: string): Promise<DataSummary> {
+  const res = await api.get(`/summary/${datasetId}`)
+  return res.data
+}
+
+export type PromptStyle = 'simple' | 'scads'
+
+export async function generateBasicStory(
+  datasetId: string,
+  promptStyle: PromptStyle = 'simple'
+): Promise<StoryResponse> {
+  const res = await api.post('/story/basic', {
+    dataset_id: datasetId,
+    prompt_style: promptStyle,
+  })
+  return res.data
+}
+
+export async function generateScadsStory(datasetId: string): Promise<StoryResponse> {
+  const res = await api.post('/story/scads', { dataset_id: datasetId })
+  return res.data
+}
+
+export async function generateAgenticStory(datasetId: string): Promise<AgenticStoryResponse> {
+  const res = await api.post('/agentic/generate-story', { dataset_id: datasetId })
+  return res.data
+}

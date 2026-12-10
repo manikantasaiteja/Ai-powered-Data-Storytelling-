@@ -1,0 +1,16 @@
+FROM ollama/ollama:latest
+
+EXPOSE 11434
+
+# Start ollama serve in background, wait for it to be ready,
+# pull the model, then keep serving in the foreground.
+ENTRYPOINT ["sh", "-c", "\
+  ollama serve & \
+  OLLAMA_PID=$! && \
+  echo 'Waiting for Ollama to be ready...' && \
+  until ollama list > /dev/null 2>&1; do sleep 1; done && \
+  echo 'Pulling llama3.2:1b...' && \
+  ollama pull llama3.2:1b && \
+  echo 'Model ready. Ollama serving on :11434' && \
+  wait $OLLAMA_PID \
+"]

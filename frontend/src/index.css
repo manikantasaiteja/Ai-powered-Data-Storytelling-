@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════
+   DARK THEME  (default)
+   ══════════════════════════════════════════════════════════ */
+:root,
+html.dark {
+  --bg:          #080c14;
+  --bg-card:     rgba(255,255,255,0.05);
+  --bg-header:   rgba(8,12,20,0.92);
+  --border:      rgba(255,255,255,0.10);
+  --text-1:      #f1f5f9;
+  --text-2:      #cbd5e1;
+  --text-3:      #94a3b8;
+  --accent:      #6366f1;
+  --nav-active:  #6366f1;
+  --nav-hover:   rgba(255,255,255,0.06);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.45);
+}
+
+/* ══════════════════════════════════════════════════════════
+   LIGHT THEME
+   ══════════════════════════════════════════════════════════ */
+html.light {
+  --bg:          #f0f4f8;
+  --bg-card:     #ffffff;
+  --bg-header:   rgba(240,244,248,0.95);
+  --border:      rgba(0,0,0,0.10);
+  --text-1:      #0f172a;
+  --text-2:      #1e293b;
+  --text-3:      #475569;
+  --accent:      #4338ca;
+  --nav-active:  #4338ca;
+  --nav-hover:   rgba(0,0,0,0.06);
+  --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESET
+   ══════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════════════════════
+   GLOBAL TEXT SAFETY NET
+   Every element inherits the correct text color by default.
+   Individual components override with var(--text-*) as needed.
+   ══════════════════════════════════════════════════════════ */
+p, span, div, h1, h2, h3, h4, h5, h6, li, td, th, label, button, a {
+  color: inherit;
+}
+
+/* Ensure Tailwind's prose doesn't fight our CSS vars in light mode */
+.prose { color: var(--text-2); }
+.prose strong { color: var(--text-1); font-weight: 700; }
+.prose p { color: var(--text-2); }
+
+/* ══════════════════════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ══════════════════════════════════════════════════════════
+   FOCUS VISIBLE
+   ══════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
