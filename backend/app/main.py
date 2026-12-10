@@ -29,6 +29,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "https://ai.saiteja.cloud",
         "https://www.ai.saiteja.cloud",
+        "https://ai-powered-data-storytelling.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
