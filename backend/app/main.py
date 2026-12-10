@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import upload, summary, story, agentic
 from app.routers import scads
+from app.routers import stream
 
 app = FastAPI(
     title="StoryMind API — Multi-Agent Data Storytelling",
@@ -23,7 +24,12 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://ai.saiteja.cloud",
+        "https://www.ai.saiteja.cloud",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -34,6 +40,7 @@ app.include_router(summary.router, prefix="/api", tags=["2. Data Analysis"])
 app.include_router(story.router,   prefix="/api", tags=["4. Story Drafter – Basic"])
 app.include_router(agentic.router, prefix="/api", tags=["3+5+6+7+8. Agentic Pipeline"])
 app.include_router(scads.router,   prefix="/api", tags=["SCADS AI Story"])
+app.include_router(stream.router,  prefix="/api", tags=["Streaming SSE"])
 
 
 @app.get("/api/health", tags=["Health"])

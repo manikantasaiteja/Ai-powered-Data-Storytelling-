@@ -52,7 +52,7 @@ def _finalise(state: StoryState) -> StoryState:
 def _should_refine(state: StoryState) -> Literal["refiner", "done"]:
     """Conditional edge: loop back through refiner if quality not yet met."""
     if (
-        state["quality_score"] <= QUALITY_THRESHOLD
+        state["quality_score"] < QUALITY_THRESHOLD
         and state.get("iteration", 0) < MAX_ITERATIONS
     ):
         return "refiner"
@@ -162,9 +162,6 @@ def _extract_stats(df: pd.DataFrame) -> dict:
         )
 
     return stats
-
-    # ── Format C: LLM instruction/response ───────────────────────────────────
-    # (falls through to survey extraction after parsing — handled above)
 
 
 def _extract_llm_stats(df: pd.DataFrame) -> dict:

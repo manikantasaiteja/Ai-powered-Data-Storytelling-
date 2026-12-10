@@ -3,11 +3,10 @@ import { UploadSection } from '@/components/UploadSection'
 import { StatCard } from '@/components/StatCard'
 import { Charts } from '@/components/Charts'
 import { StoriesSection } from '@/components/StoriesSection'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { fetchSummary } from '@/lib/api'
 import type { DataSummary } from '@/lib/api'
 import { MOCK_SUMMARY } from '@/lib/mockData'
-import { BarChart2, BookOpen, Upload, Loader, Sun, Moon, Wifi, WifiOff } from 'lucide-react'
+import { BarChart2, BookOpen, Upload, Loader, Sun, Moon, Wifi, WifiOff, Sparkles } from 'lucide-react'
 import { useTheme } from '@/hooks/useTheme'
 import { ChartProvider } from '@/lib/chartContext'
 
@@ -62,7 +61,7 @@ export default function App() {
         className="sticky top-0 z-50 border-b backdrop-blur-md"
         style={{ backgroundColor: 'var(--bg-header)', borderColor: 'var(--border)' }}
       >
-        <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1600px] px-8 h-16 flex items-center justify-between gap-4">
 
           {/* Brand */}
           <div className="flex items-center gap-3 shrink-0">
@@ -119,7 +118,7 @@ export default function App() {
             </div>
 
             <span className="text-xs font-mono hidden lg:block" style={{ color: 'var(--text-3)' }}>
-              llama3.1:8b · LangGraph
+              Gemini · LangGraph
             </span>
 
             {/* Theme toggle */}
@@ -170,71 +169,147 @@ export default function App() {
       )}
 
       {/* ── MAIN ── */}
-      <main className="flex-1 mx-auto w-full max-w-7xl px-6 py-8 space-y-8">
+      <main className="flex-1 mx-auto w-full max-w-[1600px] px-8 py-10 space-y-10">
 
         {/* ── UPLOAD TAB ── */}
         {tab === 'upload' && (
-          <div className="max-w-2xl mx-auto space-y-8">
-            <div className="text-center space-y-2">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent">
-                AI-Powered Data Storytelling
+          <div className="max-w-2xl mx-auto space-y-6">
+
+            {/* Hero */}
+            <div className="animate-slideUp text-center space-y-3 pt-4">
+              <div className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold mb-1"
+                style={{ borderColor: 'rgba(99,102,241,0.3)', backgroundColor: 'rgba(99,102,241,0.08)', color: '#6366f1' }}>
+                <Sparkles className="h-3.5 w-3.5" />
+                Screen Time &amp; Productivity Intelligence
+              </div>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent leading-tight">
+                Understand how you<br />spend your screen time
               </h1>
-              <p className="text-lg" style={{ color: 'var(--text-2)' }}>
-                Upload your screen time CSV to generate insights and AI stories
+              <p className="text-base max-w-md mx-auto" style={{ color: 'var(--text-2)' }}>
+                Upload your dataset and our AI turns raw numbers into clear, human stories about your digital habits and productivity.
               </p>
             </div>
 
-            {/* Pipeline diagram */}
-            <div
-              className="rounded-xl border p-5"
-              style={{ borderColor: 'var(--border)', backgroundColor: isDark ? 'rgba(99,102,241,0.04)' : 'rgba(99,102,241,0.05)' }}
-            >
-              <p className="text-xs font-semibold uppercase tracking-wider mb-4 text-center" style={{ color: 'var(--text-2)' }}>
-                Multi-Agent Pipeline
+            {/* Animated stat teasers */}
+            <div className="animate-slideUp-delay1 grid grid-cols-3 gap-3">
+              {[
+                { sticker: '📱', label: 'Avg screen time', value: '6–8 hrs/day',       color: '#6366f1', bg: 'rgba(99,102,241,0.08)'  },
+                { sticker: '⚡', label: 'Productivity drop', value: 'after 4+ hrs',    color: '#f59e0b', bg: 'rgba(245,158,11,0.08)'  },
+                { sticker: '🎮', label: 'Top activity',     value: 'Entertainment',    color: '#10b981', bg: 'rgba(16,185,129,0.08)'  },
+              ].map((s, i) => (
+                <div key={s.label}
+                  className="rounded-2xl border p-4 text-center space-y-2 transition-transform duration-200 hover:-translate-y-1 cursor-default"
+                  style={{ backgroundColor: s.bg, borderColor: 'var(--border)' }}>
+                  <div className={`text-3xl animate-float${i === 1 ? '2' : i === 2 ? '3' : ''}`}>{s.sticker}</div>
+                  <div className="text-sm font-bold" style={{ color: s.color }}>{s.value}</div>
+                  <div className="text-xs" style={{ color: 'var(--text-3)' }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Upload card */}
+            <div className="animate-slideUp-delay2 rounded-2xl border p-6"
+              style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}>
+              <div className="flex items-center gap-2 mb-5">
+                <span className="text-xl animate-float">📂</span>
+                <div>
+                  <h2 className="font-bold text-sm" style={{ color: 'var(--text-1)' }}>Upload your screen time CSV</h2>
+                  <p className="text-xs" style={{ color: 'var(--text-3)' }}>Survey · Numeric · LLM instruction formats all supported</p>
+                </div>
+              </div>
+              <UploadSection onUploadSuccess={handleUploadSuccess} />
+            </div>
+
+            {/* What we analyse */}
+            <div className="animate-slideUp-delay3 rounded-2xl border p-5 space-y-4"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-card)' }}>
+              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>
+                🔬 What we detect from your data
               </p>
-              <div className="flex items-center justify-between gap-1 text-xs flex-wrap">
+              <div className="grid grid-cols-2 gap-3">
                 {[
-                  { label: 'Data\nAnalysis',  color: 'sky'    },
-                  { label: 'Story\nDrafter',  color: 'indigo' },
-                  { label: 'Emotional\nModerator', color: 'rose'   },
-                  { label: 'Fact Checker\n& Quality', color: 'amber'  },
-                  { label: 'Refiner',         color: 'violet' },
-                ].map((agent, i) => (
-                  <div key={i} className="flex items-center gap-1">
-                    <div className={`rounded-lg border px-2 py-1.5 text-center leading-tight font-medium whitespace-pre-line
-                      ${agent.color === 'sky'    ? 'border-sky-500/30    bg-sky-500/10    text-sky-500'    : ''}
-                      ${agent.color === 'indigo' ? 'border-indigo-500/30 bg-indigo-500/10 text-indigo-500' : ''}
-                      ${agent.color === 'rose'   ? 'border-rose-500/30   bg-rose-500/10   text-rose-500'   : ''}
-                      ${agent.color === 'amber'  ? 'border-amber-500/30  bg-amber-500/10  text-amber-500'  : ''}
-                      ${agent.color === 'violet' ? 'border-violet-500/30 bg-violet-500/10 text-violet-500' : ''}
-                    `}>{agent.label}</div>
-                    {i < 4 && <span style={{ color: 'var(--text-3)' }}>→</span>}
+                  { sticker: '📊', label: 'Usage Patterns',       desc: 'Daily & hourly screen time distribution',          delay: 0    },
+                  { sticker: '🧠', label: 'Productivity Score',    desc: 'How screen time affects focus and output',          delay: 0.05 },
+                  { sticker: '👥', label: 'Demographics',          desc: 'Age, occupation, and device breakdowns',            delay: 0.1  },
+                  { sticker: '📲', label: 'App Categories',        desc: 'Social, gaming, productivity, streaming',          delay: 0.15 },
+                  { sticker: '😴', label: 'Sleep Impact',          desc: 'Correlation between screen time and sleep',        delay: 0.2  },
+                  { sticker: '⚠️', label: 'High-Risk Groups',      desc: 'Users exceeding healthy usage thresholds',         delay: 0.25 },
+                ].map(item => (
+                  <div key={item.label}
+                    className="flex items-start gap-2.5 p-3 rounded-xl border transition-all duration-200 hover:scale-[1.02] cursor-default"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'rgba(99,102,241,0.04)' }}>
+                    <span className="text-xl shrink-0 mt-0.5">{item.sticker}</span>
+                    <div>
+                      <p className="text-xs font-semibold" style={{ color: 'var(--text-1)' }}>{item.label}</p>
+                      <p className="text-xs mt-0.5" style={{ color: 'var(--text-3)' }}>{item.desc}</p>
+                    </div>
                   </div>
                 ))}
               </div>
-              <p className="text-center text-xs mt-3" style={{ color: 'var(--text-3)' }}>
-                Refinement loop up to 3 iterations if quality score ≤ 8/10
-              </p>
             </div>
 
-            <Card>
-              <CardHeader><CardTitle>Upload Screen Time Data</CardTitle></CardHeader>
-              <CardContent>
-                <UploadSection onUploadSuccess={handleUploadSuccess} />
-              </CardContent>
-            </Card>
+            {/* AI Pipeline */}
+            <div className="animate-slideUp-delay4 rounded-2xl border p-5"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-card)' }}>
+              <p className="text-xs font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-3)' }}>
+                🤖 How the AI pipeline works
+              </p>
+              <div className="space-y-3">
+                {[
+                  { n:'1', sticker:'🔍', label:'Data Analysis Agent',      desc:'Reads usage hours, top apps, device types, productivity scores', color:'#6366f1' },
+                  { n:'2', sticker:'✍️', label:'Story Drafter Agent',       desc:'Writes a 4-paragraph narrative from findings',                  color:'#8b5cf6' },
+                  { n:'3', sticker:'💚', label:'Emotional Moderator Agent', desc:'Reframes findings as growth — no blame, just understanding',    color:'#ec4899' },
+                  { n:'4', sticker:'✅', label:'Fact Checker Agent',        desc:'Verifies every claim, scores quality 0–10',                    color:'#f59e0b' },
+                  { n:'5', sticker:'🔄', label:'Refinement Agent',          desc:'Auto-rewrites up to 3× until quality exceeds 8/10',            color:'#10b981' },
+                ].map(item => (
+                  <div key={item.n} className="flex items-start gap-3 group">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white mt-0.5 transition-transform group-hover:scale-110"
+                      style={{ backgroundColor: item.color }}>
+                      {item.n}
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-semibold flex items-center gap-1.5" style={{ color: 'var(--text-1)' }}>
+                        <span>{item.sticker}</span>{item.label}
+                      </p>
+                      <p className="text-xs mt-0.5" style={{ color: 'var(--text-3)' }}>{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-            {/* Quick nav hint */}
-            <p className="text-center text-sm" style={{ color: 'var(--text-3)' }}>
-              Or{' '}
-              <button
-                className="underline font-medium"
-                style={{ color: 'var(--accent)' }}
-                onClick={() => setTab('dashboard')}
-              >
-                explore the dashboard
+            {/* Supported formats */}
+            <div className="rounded-xl border p-4 space-y-3"
+              style={{ borderColor: 'rgba(99,102,241,0.2)', backgroundColor: 'rgba(99,102,241,0.04)' }}>
+              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>
+                📁 Supported CSV formats
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { sticker: '📋', label: 'Survey / Categorical',   desc: 'Age Group, Device, App Category…' },
+                  { sticker: '📈', label: 'Numeric / Productivity', desc: 'screen_time_hours, sleep_hours…'  },
+                  { sticker: '🤖', label: 'LLM Instruction',        desc: 'instruction + response columns'   },
+                ].map(f => (
+                  <div key={f.label}
+                    className="flex-1 min-w-[140px] flex items-start gap-2 rounded-xl border px-3 py-2.5 transition-all hover:scale-[1.02] cursor-default"
+                    style={{ borderColor: 'rgba(99,102,241,0.25)', backgroundColor: 'rgba(99,102,241,0.08)' }}>
+                    <span className="text-lg shrink-0">{f.sticker}</span>
+                    <div>
+                      <p className="text-xs font-semibold" style={{ color: '#818cf8' }}>{f.label}</p>
+                      <p className="text-xs" style={{ color: 'var(--text-3)' }}>{f.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom hint */}
+            <p className="text-center text-sm pb-4 animate-slideUp" style={{ color: 'var(--text-3)' }}>
+              Just want to explore?{' '}
+              <button className="underline font-semibold" style={{ color: 'var(--accent)' }}
+                onClick={() => setTab('dashboard')}>
+                View the demo dashboard →
               </button>
-              {' '}with demo data right now ↗
             </p>
           </div>
         )}
@@ -244,8 +319,8 @@ export default function App() {
           <div className="space-y-8">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
-                <h2 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>Dashboard</h2>
-                <p className="text-sm mt-0.5" style={{ color: 'var(--text-2)' }}>
+                <h2 className="text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Dashboard</h2>
+                <p className="text-base mt-1" style={{ color: 'var(--text-2)' }}>
                   Dataset overview and interactive visualisations
                   {isDemo && <span className="ml-2 font-medium" style={{ color: '#d97706' }}>(sample data)</span>}
                 </p>
@@ -269,7 +344,7 @@ export default function App() {
             ) : (
               <>
                 {/* Stat cards */}
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-5">
                   <StatCard label="Total Records"       value={summary.total_rows}                          icon="📋" color="indigo" />
                   <StatCard label="Top Age Group"       value={summary.top_age_group}                       icon="👤" color="violet" sub="most respondents" />
                   <StatCard label="Top Device"          value={summary.top_device}                          icon="📱" color="rose"   sub="most used" />
@@ -290,8 +365,8 @@ export default function App() {
           <div className="space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
-                <h2 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>Stories</h2>
-                <p className="text-sm mt-0.5" style={{ color: 'var(--text-2)' }}>
+                <h2 className="text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Stories</h2>
+                <p className="text-base mt-1" style={{ color: 'var(--text-2)' }}>
                   Compare human-written, basic AI, and multi-agent AI narratives
                   {isDemo && <span className="ml-2 font-medium" style={{ color: '#d97706' }}>(demo stories)</span>}
                 </p>
@@ -308,7 +383,7 @@ export default function App() {
         className="border-t py-4 text-center text-xs"
         style={{ borderColor: 'var(--border)', color: 'var(--text-3)' }}
       >
-        AI-Powered Data Storytelling · React + FastAPI · LangGraph Multi-Agent Pipeline · llama3.1:8b
+        AI-Powered Data Storytelling · React + FastAPI · LangGraph Multi-Agent Pipeline · Gemini
       </footer>
     </div>
     </ChartProvider>

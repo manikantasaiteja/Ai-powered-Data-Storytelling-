@@ -28,7 +28,7 @@ export async function downloadStoryAsPdf({
   const CW       = PAGE_W - MARGIN * 2   // content width
 
   // ── helpers ──────────────────────────────────────────────────
-  const newPage = () => { pdf.addPage(); return MARGIN }
+  const newPage = (): number => { pdf.addPage(); return MARGIN }
 
   function ensureSpace(y: number, needed: number): number {
     return y + needed > PAGE_H - MARGIN ? newPage() : y
@@ -89,7 +89,7 @@ export async function downloadStoryAsPdf({
   // ── Charts section ───────────────────────────────────────────
   if (charts.length > 0) {
     // Section header
-    y = newPage()
+    newPage()
     pdf.setFillColor(99, 102, 241)
     pdf.rect(0, 0, PAGE_W, 14, 'F')
     pdf.setTextColor(255, 255, 255)

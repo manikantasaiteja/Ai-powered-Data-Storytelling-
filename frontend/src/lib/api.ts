@@ -60,7 +60,7 @@ export interface AgentStep {
 
 // ── API calls ──────────────────────────────────────────────────────────────
 
-export async function uploadCSV(file: File): Promise<{ dataset_id: string; message: string }> {
+export async function uploadCSV(file: File): Promise<{ dataset_id: string; message: string; rows?: number; columns?: string[] }> {
   const form = new FormData()
   form.append('file', file)
   const res = await api.post('/upload', form, {
@@ -92,7 +92,66 @@ export async function generateScadsStory(datasetId: string): Promise<StoryRespon
   return res.data
 }
 
+export async function generateScadsBasicStory(datasetId: string): Promise<StoryResponse> {
+  const res = await api.post('/story/scads/basic', { dataset_id: datasetId })
+  return res.data
+}
+
 export async function generateAgenticStory(datasetId: string): Promise<AgenticStoryResponse> {
   const res = await api.post('/agentic/generate-story', { dataset_id: datasetId })
   return res.data
+}
+
+// ── Streaming SSE helpers ──────────────────────────────────────────────────
+
+export type StreamEvent =
+  | { type: 'agent'; agent: string; step: number; total: number }
+  | { type: 'token'; text: string }
+  | { type: 'done';  story: string }
+  | { type: 'error'; message: string }
+
+/**
+ * Open an SSE stream for story generation.
+ * Calls onEvent for every parsed event, returns when done/error.
+ */
+export async function streamStory(
+  endpoint: 'agentic' | 'llm',
+  datasetId: string,
+  onEvent: (e: StreamEvent) => void,
+): Promise<void> {
+  const url = `${BASE}/story/stream/${endpoint}`
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ dataset_id: datasetId }),
+  })
+
+  if (!res.ok || !res.body) {
+    throw new Error(`Stream request failed: ${res.status} ${res.statusText}`)
+  }
+
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    buffer += decoder.decode(value, { stream: true })
+    const lines = buffer.split('\n\n')
+    buffer = lines.pop() ?? ''   // keep incomplete chunk
+
+    for (const line of lines) {
+      const trimmed = line.trim()
+      if (!trimmed.startsWith('data:')) continue
+      try {
+        const event = JSON.parse(trimmed.slice(5).trim()) as StreamEvent
+        onEvent(event)
+        if (event.type === 'done' || event.type === 'error') return
+      } catch {
+        // skip malformed line
+      }
+    }
+  }
 }

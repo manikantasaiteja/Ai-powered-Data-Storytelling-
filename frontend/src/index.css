@@ -40,7 +40,7 @@ html.light {
    ══════════════════════════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { font-size: 16px; }
+html { font-size: 17px; }
 
 body {
   margin: 0;
@@ -79,3 +79,102 @@ p, span, div, h1, h2, h3, h4, h5, h6, li, td, th, label, button, a {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* ══════════════════════════════════════════════════════════
+   UPLOAD PAGE ANIMATIONS
+   ══════════════════════════════════════════════════════════ */
+
+/* Floating sticker bob */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(3deg); }
+  66%       { transform: translateY(-4px) rotate(-2deg); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-6px) rotate(-3deg); }
+  66%       { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-12px) rotate(4deg); }
+}
+
+.animate-float  { animation: float  4s ease-in-out infinite; }
+.animate-float2 { animation: float2 5s ease-in-out infinite; }
+.animate-float3 { animation: float3 3.5s ease-in-out infinite; }
+
+/* Pulse glow ring */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(99,102,241,0); }
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Slide up fade in */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-slideUp        { animation: slideUp 0.5s ease-out forwards; }
+.animate-slideUp-delay1 { animation: slideUp 0.5s 0.1s ease-out both; }
+.animate-slideUp-delay2 { animation: slideUp 0.5s 0.2s ease-out both; }
+.animate-slideUp-delay3 { animation: slideUp 0.5s 0.3s ease-out both; }
+.animate-slideUp-delay4 { animation: slideUp 0.5s 0.4s ease-out both; }
+
+/* Bounce in for success emoji */
+@keyframes bounceIn {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.animate-bounceIn { animation: bounceIn 0.5s cubic-bezier(0.36,0.07,0.19,0.97) forwards; }
+
+/* Shimmer on progress bar */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-bar {
+  background: linear-gradient(90deg, #6366f1 25%, #a855f7 50%, #6366f1 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* Orbit dots around upload icon */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(38px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(38px) rotate(-360deg); }
+}
+@keyframes orbit2 {
+  from { transform: rotate(120deg) translateX(38px) rotate(-120deg); }
+  to   { transform: rotate(480deg) translateX(38px) rotate(-480deg); }
+}
+@keyframes orbit3 {
+  from { transform: rotate(240deg) translateX(38px) rotate(-240deg); }
+  to   { transform: rotate(600deg) translateX(38px) rotate(-600deg); }
+}
+.orbit-dot  { animation: orbit  3s linear infinite; }
+.orbit-dot2 { animation: orbit2 3s linear infinite; }
+.orbit-dot3 { animation: orbit3 3s linear infinite; }
+
+/* Confetti pop for success */
+@keyframes confetti1 { 0% { transform: translate(0,0) rotate(0); opacity:1; } 100% { transform: translate(-30px,-50px) rotate(360deg); opacity:0; } }
+@keyframes confetti2 { 0% { transform: translate(0,0) rotate(0); opacity:1; } 100% { transform: translate(30px,-60px) rotate(-360deg); opacity:0; } }
+@keyframes confetti3 { 0% { transform: translate(0,0) rotate(0); opacity:1; } 100% { transform: translate(0,-70px) rotate(180deg); opacity:0; } }
+@keyframes confetti4 { 0% { transform: translate(0,0) rotate(0); opacity:1; } 100% { transform: translate(-40px,-40px) rotate(270deg); opacity:0; } }
+@keyframes confetti5 { 0% { transform: translate(0,0) rotate(0); opacity:1; } 100% { transform: translate(40px,-45px) rotate(-270deg); opacity:0; } }
+.confetti-1 { animation: confetti1 0.8s ease-out forwards; }
+.confetti-2 { animation: confetti2 0.8s 0.1s ease-out forwards; }
+.confetti-3 { animation: confetti3 0.8s 0.05s ease-out forwards; }
+.confetti-4 { animation: confetti4 0.8s 0.15s ease-out forwards; }
+.confetti-5 { animation: confetti5 0.8s 0.2s ease-out forwards; }
+
+/* Wiggle for drag-over */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(-3deg); }
+  75%       { transform: rotate(3deg); }
+}
+.animate-wiggle { animation: wiggle 0.4s ease-in-out; }
+

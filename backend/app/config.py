@@ -10,7 +10,7 @@ SUPABASE_KEY: str = os.getenv("SUPABASE_KEY", "")
 
 # ── Gemini ────────────────────────────────────────────────────
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL:   str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite-preview-06-17")
+GEMINI_MODEL:   str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 # ── SCADS ─────────────────────────────────────────────────────
 SCADS_BASE_URL: str = os.getenv("SCADS_BASE_URL", "https://llm.scads.ai/v1")
