@@ -6,6 +6,8 @@ const BASE = import.meta.env.VITE_API_URL
   ? `${import.meta.env.VITE_API_URL}/api`
   : '/api'
 
+export { BASE }
+
 const api = axios.create({
   baseURL: BASE,
   timeout: 120_000,

@@ -3,7 +3,7 @@ import { UploadSection } from '@/components/UploadSection'
 import { StatCard } from '@/components/StatCard'
 import { Charts } from '@/components/Charts'
 import { StoriesSection } from '@/components/StoriesSection'
-import { fetchSummary } from '@/lib/api'
+import { fetchSummary, BASE } from '@/lib/api'
 import type { DataSummary } from '@/lib/api'
 import { MOCK_SUMMARY } from '@/lib/mockData'
 import { BarChart2, BookOpen, Upload, Loader, Sun, Moon, Wifi, WifiOff, Sparkles } from 'lucide-react'
@@ -24,7 +24,7 @@ export default function App() {
 
   // On mount check if backend is alive; if yes load live summary
   useEffect(() => {
-    fetch('/api/health')
+    fetch(`${BASE}/health`)
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(() => setIsDemo(false))
       .catch(() => setIsDemo(true))
