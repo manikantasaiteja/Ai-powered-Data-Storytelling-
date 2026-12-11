@@ -1,78 +1,106 @@
-# ✦ AI-Powered Data Storytelling — Screen Time & Productivity
+# ✦ StoryMind — AI-Powered Data Storytelling
 
-A full-stack web application that transforms raw screen time CSV data into
-AI-generated narratives using a **Multi-Agent LangGraph pipeline**.
+> **Live at → [ai.saiteja.cloud](https://ai.saiteja.cloud)**
+
+Transform raw screen time CSV data into real-time AI-generated narratives using **Gemini 3.5 Flash** and a **7-role multi-agent pipeline** with live token streaming.
+
+---
+
+## 🌐 Live Demo
+
+| | URL |
+|---|---|
+| **Frontend** | https://ai.saiteja.cloud |
+| **Backend API** | https://ai-powered-data-storytelling.onrender.com |
+| **Health Check** | https://ai-powered-data-storytelling.onrender.com/api/health |
 
 ---
 
 ## 🏗️ Project Structure
 
 ```
-├── frontend/          # React + Vite + TypeScript + Tailwind + Recharts
-├── backend/           # Python + FastAPI + LangGraph
+├── frontend/               # React + Vite + TypeScript + Tailwind + Recharts
+│   ├── src/
+│   │   ├── components/     # UI components (Charts, StoriesSection, etc.)
+│   │   ├── lib/            # API client, streaming, utils
+│   │   └── hooks/          # useTheme, useChartCapture
+│   └── vercel.json         # Vercel deployment config
+│
+├── backend/                # Python + FastAPI + LangGraph
 │   └── app/
-│       ├── agents/    # Multi-agent pipeline (5 agents)
-│       ├── routers/   # API endpoints
-│       ├── config.py
-│       ├── database.py
-│       └── main.py
+│       ├── agents/         # 5-agent LangGraph pipeline
+│       ├── routers/        # API endpoints + SSE streaming
+│       ├── config.py       # Environment config
+│       ├── database.py     # Supabase (optional)
+│       └── main.py         # FastAPI app entry point
+│
 ├── data/
-│   └── screen_time_data.csv   # Sample dataset
+│   └── screen_time_data.csv   # Sample dataset (200 rows)
 └── docs/
 ```
 
 ---
 
-## 🤖 Multi-Agent Pipeline
+## 🤖 AI Pipeline
+
+### Streaming Story Generation (Real-time SSE)
 
 ```
-CSV Upload → Data Analysis → Story Drafter → Emotional Moderator
-                                                       ↓
-                                              Fact Checker & Quality Evaluator
-                                                       ↓ (score ≤ 8, max 3x)
-                                                   Refiner Agent
-                                                       ↓
-                                                 Final Story
+Upload CSV → Stats Extraction → 7-Role Gemini Pipeline → Token Streaming → UI
 ```
 
-| Agent | Role |
-|-------|------|
-| Data Analysis Agent | Extracts patterns and insights from stats |
-| Story Drafter Agent | Writes a 4-paragraph narrative |
-| Emotional Moderator | Ensures empathetic, constructive tone |
-| Fact Checker & Quality Evaluator | Scores quality 0–10, provides feedback |
-| Refiner Agent | Improves story if score ≤ 8 (max 3 iterations) |
+### 7-Role Prompt Pipeline
+
+| # | Role | Job |
+|---|------|-----|
+| 1 | **Data Analyst** | Identify patterns and trends |
+| 2 | **Insight Extractor** | Extract top 3–4 key insights |
+| 3 | **Narrative Planner** | Plan story structure |
+| 4 | **Story Writer** | Write 4 engaging paragraphs |
+| 5 | **Editor** | Improve clarity and flow |
+| 6 | **Fact Checker** | Verify every statistic |
+| 7 | **Tone Controller** | Warm, human, optimistic tone |
+
+### Story Modes
+
+| Tab | Description |
+|-----|-------------|
+| **Human Written** | Upload a PDF — text extracted and shown for comparison |
+| **Agentic AI** | Compact stats → Gemini 3.5 Flash → live streaming |
+| **LLM Generator** | Rich stats (all columns + sample rows) → Gemini 3.5 Flash → live streaming |
+| **Compare** | Side-by-side human vs AI |
 
 ---
 
-## ⚡ Quick Start
+## ⚡ Local Development
 
 ### Prerequisites
 - Node.js 18+
 - Python 3.11+
-- [Ollama](https://ollama.com) running locally with `llama3.1:8b`
-- Supabase project (optional — app works without it)
+- Gemini API key → [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
 
-### 1. Pull the LLM model
-```bash
-ollama pull llama3.1:8b
-```
-
-### 2. Backend setup
+### 1. Backend setup
 ```bash
 cd backend
+
+# Create and activate virtual environment
 python -m venv venv
-venv\Scripts\activate          # Windows
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # Mac/Linux
+
+# Install dependencies
 pip install -r requirements.txt
 
-# Copy and fill in your credentials
+# Create .env file
 copy .env.example .env
+# Edit .env and add your GEMINI_API_KEY
 
+# Start backend
 uvicorn app.main:app --reload
 # → http://localhost:8000
 ```
 
-### 3. Frontend setup
+### 2. Frontend setup
 ```bash
 cd frontend
 npm install
@@ -80,49 +108,30 @@ npm run dev
 # → http://localhost:5173
 ```
 
-### 4. Open the app
-Navigate to **http://localhost:5173**, upload `data/screen_time_data.csv`, and explore.
+### 3. Open the app
+Go to **http://localhost:5173** — upload `data/screen_time_data.csv` and explore.
 
----
-
-## 🗄️ Supabase Setup (optional)
-
-Create a table in your Supabase project:
-
-```sql
-create table screen_time_data (
-  id uuid primary key default gen_random_uuid(),
-  dataset_id text,
-  user_id text,
-  date text,
-  total_screen_time_hours float,
-  productive_time_hours float,
-  social_media_hours float,
-  entertainment_hours float,
-  communication_hours float,
-  attention_span_minutes float,
-  focus_sessions int,
-  breaks_taken int,
-  sleep_hours float,
-  productivity_score float,
-  mood text,
-  primary_device text,
-  created_at timestamp default now()
-);
-```
-
-Then add your credentials to `backend/.env`.
+> The app starts in **Demo Mode** automatically if the backend is unreachable.
 
 ---
 
 ## 🔑 Environment Variables
 
+### Backend (`backend/.env`)
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `GEMINI_API_KEY` | Google Gemini API key | ✅ Yes |
+| `GEMINI_MODEL` | Model name (default: `gemini-3.5-flash-lite`) | No |
+| `LLM_PROVIDER` | LLM provider: `gemini` | No |
+| `SUPABASE_URL` | Supabase project URL | No |
+| `SUPABASE_KEY` | Supabase anon key | No |
+
+### Frontend (`frontend/.env.production`)
+
 | Variable | Description |
 |----------|-------------|
-| `SUPABASE_URL` | Your Supabase project URL |
-| `SUPABASE_KEY` | Supabase anon/public key |
-| `OLLAMA_BASE_URL` | Ollama server URL (default: `http://localhost:11434`) |
-| `OLLAMA_MODEL` | Model to use (default: `llama3.1:8b`) |
+| `VITE_API_URL` | Backend URL (e.g. `https://api.saiteja.cloud`) |
 
 ---
 
@@ -130,18 +139,62 @@ Then add your credentials to `backend/.env`.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/upload` | Upload CSV file |
-| GET | `/api/summary/{dataset_id}` | Get dataset statistics |
-| POST | `/api/story/basic` | Generate single-prompt AI story |
-| POST | `/api/agentic/generate-story` | Run full multi-agent pipeline |
-| GET | `/api/health` | Health check |
+| `POST` | `/api/upload` | Upload CSV file |
+| `GET` | `/api/summary/{dataset_id}` | Get dataset statistics |
+| `POST` | `/api/story/stream/agentic` | **SSE** — Agentic AI story (live streaming) |
+| `POST` | `/api/story/stream/llm` | **SSE** — LLM Generator story (live streaming) |
+| `POST` | `/api/story/scads` | Agentic AI story (non-streaming) |
+| `POST` | `/api/story/scads/basic` | LLM Generator story (non-streaming) |
+| `GET` | `/api/health` | Health check |
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18, Vite, TypeScript, Tailwind CSS v4, shadcn/ui (Radix UI), Recharts
-- **Backend**: FastAPI, Python 3.11+, pandas
-- **Database**: Supabase (PostgreSQL)
-- **LLM**: Ollama — `llama3.1:8b`
-- **Agent Framework**: LangGraph + LangChain
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | React 19, Vite 8, TypeScript 6, Tailwind CSS v4, Recharts |
+| **UI Components** | Radix UI, Lucide React |
+| **Backend** | FastAPI, Python 3.11, pandas |
+| **AI Model** | Google Gemini 3.5 Flash (`google-genai` SDK) |
+| **Streaming** | Server-Sent Events (SSE) via `sse-starlette` |
+| **Agent Framework** | LangGraph + LangChain |
+| **Frontend Host** | Vercel → `ai.saiteja.cloud` |
+| **Backend Host** | Render |
+| **Database** | Supabase (optional) |
+
+---
+
+## 🚀 Deployment
+
+### Frontend — Vercel
+```
+Root Directory:   frontend
+Build Command:    npm run build
+Output Directory: dist
+Env Var:          VITE_API_URL = https://api.saiteja.cloud
+```
+
+### Backend — Render
+```
+Root Directory:   backend
+Build Command:    pip install -r requirements.txt
+Start Command:    uvicorn app.main:app --host 0.0.0.0 --port $PORT
+Python Version:   3.11.9  (via backend/.python-version)
+Env Vars:         GEMINI_API_KEY, GEMINI_MODEL, LLM_PROVIDER
+```
+
+---
+
+## 📊 Sample Dataset
+
+The repo includes `data/screen_time_data.csv` — 200 survey responses with:
+
+- Age Group, Gender, Education Level, Occupation
+- Average Screen Time, Device, App Category
+- Screen Activity (Entertainment vs Academic/Work)
+- Screen Time Period (Morning / Afternoon / Evening / Late Night)
+
+---
+
+*Built with ❤️ by [Manikanta Saiteja](https://saiteja.cloud)*
