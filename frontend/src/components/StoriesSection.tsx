@@ -170,7 +170,7 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
           <WifiOff className="h-4 w-4 shrink-0 mt-0.5" style={{ color: '#f59e0b' }} />
           <span style={{ color: 'var(--text-2)' }}>
             <strong style={{ color: '#b45309' }}>Demo mode</strong> — streaming simulation active.
-            Start FastAPI backend for live Gemini generation.
+            Start FastAPI backend for live Gemini 3.5 Flash generation.
           </span>
         </div>
       )}
@@ -228,7 +228,7 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
               <div>
                 <p className="font-semibold text-sm" style={{ color: 'var(--text-1)' }}>Agentic AI Story</p>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--text-3)' }}>
-                  7-role pipeline · Gemini · real-time token streaming{!isDemo && ' · charts embedded'}
+                  7-role pipeline · Gemini 3.5 Flash · real-time token streaming{!isDemo && ' · charts embedded'}
                 </p>
               </div>
               <Button onClick={handleAgentic} loading={agenticStreaming || (capturing && !isDemo)} size="md"
@@ -246,7 +246,7 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
             {(agenticStory || agenticStreaming) ? (
               <StreamingStoryCard
                 title="Agentic AI Story"
-                badge={<Badge variant="default">Agentic AI · Gemini{isDemo ? ' (demo)' : ''}</Badge>}
+                badge={<Badge variant="default">Agentic AI · Gemini 3.5 Flash{isDemo ? ' (demo)' : ''}</Badge>}
                 story={agenticStory} streaming={agenticStreaming} charts={agenticCharts}
                 onDownload={agenticStory ? () => downloadStoryAsPdf({
                   title: 'Agentic AI Story', story: agenticStory,
@@ -254,7 +254,7 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
                 }) : undefined}
               />
             ) : (
-              <EmptyState label='Click "Generate Story" to run the live Agentic AI pipeline via Gemini'
+              <EmptyState label='Click "Generate Story" to run the live Agentic AI pipeline via Gemini 3.5 Flash'
                 icon={<Sparkles className="h-6 w-6" />} />
             )}
           </div>
@@ -268,7 +268,7 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
               <div>
                 <p className="font-semibold text-sm" style={{ color: 'var(--text-1)' }}>LLM Generator Story</p>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--text-3)' }}>
-                  Richer stats (all columns + sample rows) · Gemini · real-time token streaming{!isDemo && ' · charts embedded'}
+                  Richer stats (all columns + sample rows) · Gemini 3.5 Flash · real-time token streaming{!isDemo && ' · charts embedded'}
                 </p>
               </div>
               <Button onClick={handleLlm} loading={llmStreaming || (capturing && !isDemo)} size="md"
@@ -286,7 +286,7 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
             {(llmStory || llmStreaming) ? (
               <StreamingStoryCard
                 title="LLM Generator Story"
-                badge={<Badge variant="default">LLM Generator · Gemini{isDemo ? ' (demo)' : ''}</Badge>}
+                badge={<Badge variant="default">LLM Generator · Gemini 3.5 Flash{isDemo ? ' (demo)' : ''}</Badge>}
                 story={llmStory} streaming={llmStreaming} charts={llmCharts}
                 onDownload={llmStory ? () => downloadStoryAsPdf({
                   title: 'LLM Generator Story', story: llmStory,
@@ -294,7 +294,7 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
                 }) : undefined}
               />
             ) : (
-              <EmptyState label='Click "Generate Story" to run the live LLM Generator pipeline via Gemini'
+              <EmptyState label='Click "Generate Story" to run the live LLM Generator pipeline via Gemini 3.5 Flash'
                 icon={<Sparkles className="h-6 w-6" />} />
             )}
           </div>
@@ -312,9 +312,9 @@ export function StoriesSection({ datasetId, isDemo = false }: StoriesSectionProp
                 : undefined}
             />
             {llmStory ? (
-              <StoryCard title="LLM Generator Story" badge={<Badge variant="default">LLM Generator · Gemini</Badge>} story={llmStory} />
+              <StoryCard title="LLM Generator Story" badge={<Badge variant="default">LLM Generator · Gemini 3.5 Flash</Badge>} story={llmStory} />
             ) : agenticStory ? (
-              <StoryCard title="Agentic AI Story" badge={<Badge variant="default">Agentic AI · Gemini</Badge>} story={agenticStory} />
+              <StoryCard title="Agentic AI Story" badge={<Badge variant="default">Agentic AI · Gemini 3.5 Flash</Badge>} story={agenticStory} />
             ) : (
               <EmptyState label="Generate a story in the Agentic AI or LLM Generator tab first"
                 icon={<Sparkles className="h-6 w-6" />} />
