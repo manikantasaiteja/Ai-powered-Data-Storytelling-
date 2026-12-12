@@ -1,7 +1,7 @@
 interface StatCardProps {
   label: string
   value: string | number
-  icon: string
+  icon?: string
   color?: string
   sub?: string
 }
@@ -15,38 +15,27 @@ const colorStyles: Record<string, { border: string; bg: string; text: string }> 
   sky:     { border: 'rgba(14,165,233,0.25)',  bg: 'rgba(14,165,233,0.08)', text: '#0ea5e9' },
 }
 
-export function StatCard({ label, value, icon, color = 'indigo', sub }: StatCardProps) {
+export function StatCard({ label, value, color = 'indigo', sub }: StatCardProps) {
   const c = colorStyles[color] || colorStyles.indigo
 
   return (
     <div
-      className="rounded-xl border p-4 sm:p-5 lg:p-6 flex items-start gap-3 sm:gap-4 lg:gap-5 transition-all duration-200 hover:-translate-y-1"
+      className="rounded-2xl border p-4 flex flex-col gap-2 transition-all duration-200 hover:-translate-y-1"
       style={{
         backgroundColor: 'var(--bg-card)',
         borderColor: c.border,
         boxShadow: 'var(--shadow-card)',
       }}
     >
-      {/* Icon */}
-      <div
-        className="flex h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 shrink-0 items-center justify-center rounded-xl text-xl sm:text-2xl lg:text-3xl"
-        style={{ backgroundColor: c.bg }}
-      >
-        {icon}
-      </div>
-
-      {/* Text */}
-      <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-3)' }}>
-          {label}
-        </p>
-        <p className="text-xl sm:text-2xl lg:text-3xl font-extrabold truncate leading-tight" style={{ color: 'var(--text-1)' }}>
-          {value}
-        </p>
-        {sub && (
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-3)' }}>{sub}</p>
-        )}
-      </div>
+      <p className="text-xs font-bold uppercase tracking-widest leading-snug" style={{ color: 'var(--text-3)' }}>
+        {label}
+      </p>
+      <p className="text-2xl font-extrabold leading-tight break-words" style={{ color: 'var(--text-1)' }}>
+        {value}
+      </p>
+      {sub && (
+        <p className="text-xs" style={{ color: 'var(--text-3)' }}>{sub}</p>
+      )}
     </div>
   )
 }
