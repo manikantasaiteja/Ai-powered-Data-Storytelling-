@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react'
 import { UploadSection } from '@/components/UploadSection'
 import { StatCard } from '@/components/StatCard'
 import { Charts } from '@/components/Charts'
+import { DynamicDashboard } from '@/components/DynamicCharts'
 import { StoriesSection } from '@/components/StoriesSection'
-import { fetchSummary, BASE } from '@/lib/api'
-import type { DataSummary } from '@/lib/api'
+import { fetchSummary, fetchDynamicSummary, BASE } from '@/lib/api'
+import type { DataSummary, DynamicSummary } from '@/lib/api'
 import { MOCK_SUMMARY } from '@/lib/mockData'
 import { BarChart2, BookOpen, Upload, Loader, Sun, Moon, Wifi, WifiOff, Sparkles } from 'lucide-react'
 import { useTheme } from '@/hooks/useTheme'
@@ -17,6 +18,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('dashboard')          // open on dashboard by default
   const [datasetId, setDatasetId] = useState<string>('demo')
   const [summary, setSummary] = useState<DataSummary>(MOCK_SUMMARY)
+  const [dynamicSummary, setDynamicSummary] = useState<DynamicSummary | null>(null)
   const [loadingSummary, setLoadingSummary] = useState(false)
   const [isDemo, setIsDemo] = useState(true)               // true = using mock data
 
@@ -35,8 +37,9 @@ export default function App() {
     setIsDemo(false)
     setLoadingSummary(true)
     try {
-      const s = await fetchSummary(id)
+      const [s, d] = await Promise.all([fetchSummary(id), fetchDynamicSummary(id)])
       setSummary(s)
+      setDynamicSummary(d)
     } catch {
       // keep mock summary if backend fails after upload
     } finally {
@@ -343,18 +346,22 @@ export default function App() {
               </div>
             ) : (
               <>
-                {/* Stat cards — 2 cols mobile, 3 tablet, 6 desktop */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3 lg:gap-4">
-                  <StatCard label="Total Records"      value={summary.total_rows}              color="indigo" />
-                  <StatCard label="Top Age Group"      value={summary.top_age_group}           color="violet" sub="most respondents" />
-                  <StatCard label="Top Device"         value={summary.top_device}              color="rose"   sub="most used" />
-                  <StatCard label="Top App Category"   value={summary.top_app_category}        color="amber"  sub="most popular" />
-                  <StatCard label="High Usage (>8h)"   value={`${summary.pct_high_usage}%`}    color="sky"    sub="respondents" />
-                  <StatCard label="Entertainment"      value={`${summary.pct_entertainment}%`} color="emerald" sub="of screen time" />
-                </div>
-
-                {/* Charts */}
-                <Charts summary={summary} />
+                {/* Stat cards — show dynamic ones for real uploads, mock for demo */}
+                {!isDemo && dynamicSummary ? (
+                  <DynamicDashboard summary={dynamicSummary} />
+                ) : (
+                  <>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3 lg:gap-4">
+                      <StatCard label="Total Records"      value={summary.total_rows}              color="indigo" />
+                      <StatCard label="Top Age Group"      value={summary.top_age_group}           color="violet" sub="most respondents" />
+                      <StatCard label="Top Device"         value={summary.top_device}              color="rose"   sub="most used" />
+                      <StatCard label="Top App Category"   value={summary.top_app_category}        color="amber"  sub="most popular" />
+                      <StatCard label="High Usage (>8h)"   value={`${summary.pct_high_usage}%`}    color="sky"    sub="respondents" />
+                      <StatCard label="Entertainment"      value={`${summary.pct_entertainment}%`} color="emerald" sub="of screen time" />
+                    </div>
+                    <Charts summary={summary} />
+                  </>
+                )}
               </>
             )}
           </div>

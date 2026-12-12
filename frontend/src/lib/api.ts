@@ -76,6 +76,37 @@ export async function fetchSummary(datasetId: string): Promise<DataSummary> {
   return res.data
 }
 
+// ── Dynamic summary — works for any CSV ───────────────────────────────────
+
+export interface DynamicChart {
+  id: string
+  title: string
+  type: 'bar' | 'pie'
+  data: Array<{ name?: string; range?: string; count: number }>
+  x_key: string
+  y_key: string
+}
+
+export interface DynamicStatCard {
+  label: string
+  value: string
+  sub?: string
+  type?: string
+}
+
+export interface DynamicSummary {
+  dataset_id: string
+  total_rows: number
+  columns: string[]
+  stat_cards: DynamicStatCard[]
+  charts: DynamicChart[]
+}
+
+export async function fetchDynamicSummary(datasetId: string): Promise<DynamicSummary> {
+  const res = await api.get(`/dynamic-summary/${datasetId}`)
+  return res.data
+}
+
 export type PromptStyle = 'simple' | 'scads'
 
 export async function generateBasicStory(
