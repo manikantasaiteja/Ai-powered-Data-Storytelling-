@@ -8,7 +8,7 @@ export function Tabs(props: React.ComponentPropsWithoutRef<typeof TabsPrimitive.
 export function TabsList({ className, ...props }: React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>) {
   return (
     <TabsPrimitive.List
-      className={cn('flex gap-1 rounded-lg p-1 border flex-wrap overflow-x-auto', className)}
+      className={cn('flex gap-1 rounded-lg p-1 border flex-wrap', className)}
       style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}
       {...props}
     />
