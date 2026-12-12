@@ -54,7 +54,7 @@ export default function App() {
 
   return (
     <ChartProvider>
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg)', color: 'var(--text-1)' }}>
+    <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: 'var(--bg)', color: 'var(--text-1)' }}>
 
       {/* ── HEADER ── */}
       <header
@@ -169,7 +169,7 @@ export default function App() {
       )}
 
       {/* ── MAIN ── */}
-      <main className="flex-1 mx-auto w-full max-w-[1600px] px-8 py-10 space-y-10">
+      <main className="flex-1 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8 lg:space-y-10 overflow-x-hidden">
 
         {/* ── UPLOAD TAB ── */}
         {tab === 'upload' && (
@@ -316,11 +316,11 @@ export default function App() {
 
         {/* ── DASHBOARD TAB ── */}
         {tab === 'dashboard' && (
-          <div className="space-y-8">
-            <div className="flex items-center justify-between flex-wrap gap-3">
+          <div className="space-y-5 overflow-hidden">
+            <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <h2 className="text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Dashboard</h2>
-                <p className="text-base mt-1" style={{ color: 'var(--text-2)' }}>
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Dashboard</h2>
+                <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--text-2)' }}>
                   Dataset overview and interactive visualisations
                   {isDemo && <span className="ml-2 font-medium" style={{ color: '#d97706' }}>(sample data)</span>}
                 </p>
@@ -328,10 +328,10 @@ export default function App() {
               {isDemo && (
                 <button
                   onClick={() => setTab('upload')}
-                  className="text-xs px-3 py-1.5 rounded-lg border font-medium transition-all"
+                  className="text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-all"
                   style={{ borderColor: 'rgba(99,102,241,0.4)', color: 'var(--accent)', backgroundColor: 'rgba(99,102,241,0.08)' }}
                 >
-                  ↑ Upload your own CSV
+                  ↑ Upload CSV
                 </button>
               )}
             </div>
@@ -343,14 +343,14 @@ export default function App() {
               </div>
             ) : (
               <>
-                {/* Stat cards */}
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-5">
-                  <StatCard label="Total Records"       value={summary.total_rows}               color="indigo" />
-                  <StatCard label="Top Age Group"       value={summary.top_age_group}            color="violet" sub="most respondents" />
-                  <StatCard label="Top Device"          value={summary.top_device}               color="rose"   sub="most used" />
-                  <StatCard label="Top App Category"    value={summary.top_app_category}         color="amber"  sub="most popular" />
-                  <StatCard label="High Usage (>8h)"    value={`${summary.pct_high_usage}%`}     color="sky"    sub="respondents" />
-                  <StatCard label="Entertainment Use"   value={`${summary.pct_entertainment}%`}  color="emerald" sub="of screen time" />
+                {/* Stat cards — 2 cols mobile, 3 tablet, 6 desktop */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3 lg:gap-4">
+                  <StatCard label="Total Records"      value={summary.total_rows}              color="indigo" />
+                  <StatCard label="Top Age Group"      value={summary.top_age_group}           color="violet" sub="most respondents" />
+                  <StatCard label="Top Device"         value={summary.top_device}              color="rose"   sub="most used" />
+                  <StatCard label="Top App Category"   value={summary.top_app_category}        color="amber"  sub="most popular" />
+                  <StatCard label="High Usage (>8h)"   value={`${summary.pct_high_usage}%`}    color="sky"    sub="respondents" />
+                  <StatCard label="Entertainment"      value={`${summary.pct_entertainment}%`} color="emerald" sub="of screen time" />
                 </div>
 
                 {/* Charts */}
@@ -362,12 +362,12 @@ export default function App() {
 
         {/* ── STORIES TAB ── */}
         {tab === 'stories' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-3">
+          <div className="space-y-4 overflow-hidden">
+            <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <h2 className="text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Stories</h2>
-                <p className="text-base mt-1" style={{ color: 'var(--text-2)' }}>
-                  Compare human-written, basic AI, and multi-agent AI narratives
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Stories</h2>
+                <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--text-2)' }}>
+                  Compare human-written and AI narratives
                   {isDemo && <span className="ml-2 font-medium" style={{ color: '#d97706' }}>(demo stories)</span>}
                 </p>
               </div>
