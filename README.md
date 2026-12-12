@@ -2,7 +2,7 @@
 
 > **Live at → [ai.saiteja.cloud](https://ai.saiteja.cloud)**
 
-Transform raw screen time CSV data into real-time AI-generated narratives using **Gemini 3.5 Flash** and a **7-role multi-agent pipeline** with live token streaming.
+Upload **any CSV dataset** and StoryMind automatically generates an interactive dashboard and real-time AI narratives using **Gemini 3.5 Flash** and a **7-role multi-agent pipeline** with live token streaming.
 
 ---
 
@@ -16,37 +16,82 @@ Transform raw screen time CSV data into real-time AI-generated narratives using 
 
 ---
 
+## ✨ Features
+
+- 📊 **Dynamic Dashboard** — auto-detects columns and renders the right charts for any CSV
+- 🤖 **Real-time AI Stories** — token-by-token streaming via Gemini 3.5 Flash
+- 🔄 **7-Role Agent Pipeline** — Analyst → Extractor → Planner → Writer → Editor → Fact Checker → Tone Controller
+- 📄 **PDF Upload** — extract human-written stories for side-by-side comparison
+- 📥 **Download PDF** — export any AI story as a styled PDF
+- 🌙 **Dark / Light mode**
+- 📱 **Fully responsive** — works on mobile, tablet and desktop
+
+---
+
 ## 🏗️ Project Structure
 
 ```
-├── frontend/               # React + Vite + TypeScript + Tailwind + Recharts
+├── frontend/                    # React + Vite + TypeScript + Tailwind + Recharts
 │   ├── src/
-│   │   ├── components/     # UI components (Charts, StoriesSection, etc.)
-│   │   ├── lib/            # API client, streaming, utils
-│   │   └── hooks/          # useTheme, useChartCapture
-│   └── vercel.json         # Vercel deployment config
+│   │   ├── components/
+│   │   │   ├── DynamicCharts.tsx   # Dynamic dashboard for any CSV
+│   │   │   ├── Charts.tsx          # Demo screen-time charts
+│   │   │   ├── StoriesSection.tsx  # Streaming story UI
+│   │   │   ├── StatCard.tsx        # Stat cards
+│   │   │   ├── UploadSection.tsx   # CSV upload
+│   │   │   └── PdfUploader.tsx     # PDF text extraction
+│   │   ├── lib/
+│   │   │   ├── api.ts              # API client + streaming
+│   │   │   └── chartContext.tsx    # Chart capture context
+│   │   └── hooks/
+│   │       ├── useTheme.ts
+│   │       ├── useWindowSize.ts
+│   │       └── useChartCapture.ts
+│   └── vercel.json
 │
-├── backend/                # Python + FastAPI + LangGraph
+├── backend/                     # Python + FastAPI + LangGraph
 │   └── app/
-│       ├── agents/         # 5-agent LangGraph pipeline
-│       ├── routers/        # API endpoints + SSE streaming
-│       ├── config.py       # Environment config
-│       ├── database.py     # Supabase (optional)
-│       └── main.py         # FastAPI app entry point
+│       ├── agents/              # 5-agent LangGraph pipeline
+│       ├── routers/
+│       │   ├── upload.py        # CSV ingestion
+│       │   ├── summary.py       # Screen-time stats
+│       │   ├── dynamic_summary.py  # Dynamic stats for any CSV ← NEW
+│       │   ├── stream.py        # SSE streaming endpoints
+│       │   └── scads.py         # Non-streaming story endpoints
+│       ├── config.py
+│       ├── database.py          # Supabase (optional)
+│       └── main.py
 │
 ├── data/
-│   └── screen_time_data.csv   # Sample dataset (200 rows)
+│   └── screen_time_data.csv     # Sample dataset (200 rows)
 └── docs/
 ```
 
 ---
 
+## 📊 Dynamic Dashboard
+
+When you upload a CSV, the dashboard **automatically adapts** to your data:
+
+| Column Type | Auto-detected as | Chart rendered |
+|---|---|---|
+| Numeric (int/float) | Histogram bins | Bar chart |
+| Categorical ≤ 6 unique | Low cardinality | Pie / donut chart |
+| Categorical 7–20 unique | Medium cardinality | Bar chart |
+| > 20 unique values | High cardinality text | Skipped |
+
+Stat cards are built automatically from the top columns — numeric columns show averages, categorical columns show the most common value.
+
+**Works with any CSV** — sales data, HR data, survey results, finance, health records, etc.
+
+---
+
 ## 🤖 AI Pipeline
 
-### Streaming Story Generation (Real-time SSE)
+### Real-time Streaming (SSE)
 
 ```
-Upload CSV → Stats Extraction → 7-Role Gemini Pipeline → Token Streaming → UI
+Upload CSV → Stats Extraction → 7-Role Gemini Prompt → Token Stream → UI
 ```
 
 ### 7-Role Prompt Pipeline
@@ -58,7 +103,7 @@ Upload CSV → Stats Extraction → 7-Role Gemini Pipeline → Token Streaming �
 | 3 | **Narrative Planner** | Plan story structure |
 | 4 | **Story Writer** | Write 4 engaging paragraphs |
 | 5 | **Editor** | Improve clarity and flow |
-| 6 | **Fact Checker** | Verify every statistic |
+| 6 | **Fact Checker** | Verify every statistic against the data |
 | 7 | **Tone Controller** | Warm, human, optimistic tone |
 
 ### Story Modes
@@ -66,8 +111,8 @@ Upload CSV → Stats Extraction → 7-Role Gemini Pipeline → Token Streaming �
 | Tab | Description |
 |-----|-------------|
 | **Human Written** | Upload a PDF — text extracted and shown for comparison |
-| **Agentic AI** | Compact stats → Gemini 3.5 Flash → live streaming |
-| **LLM Generator** | Rich stats (all columns + sample rows) → Gemini 3.5 Flash → live streaming |
+| **Agentic AI** | Compact stats → Gemini → live token streaming |
+| **LLM Generator** | Rich stats (all columns + sample rows) → Gemini → live streaming |
 | **Compare** | Side-by-side human vs AI |
 
 ---
@@ -109,9 +154,9 @@ npm run dev
 ```
 
 ### 3. Open the app
-Go to **http://localhost:5173** — upload `data/screen_time_data.csv` and explore.
+Go to **http://localhost:5173** → upload any CSV → explore the auto-generated dashboard and AI stories.
 
-> The app starts in **Demo Mode** automatically if the backend is unreachable.
+> The app starts in **Demo Mode** automatically if the backend is unreachable, showing sample screen-time data.
 
 ---
 
@@ -140,7 +185,8 @@ Go to **http://localhost:5173** — upload `data/screen_time_data.csv` and explo
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `POST` | `/api/upload` | Upload CSV file |
-| `GET` | `/api/summary/{dataset_id}` | Get dataset statistics |
+| `GET` | `/api/summary/{dataset_id}` | Screen-time specific stats |
+| `GET` | `/api/dynamic-summary/{dataset_id}` | **Dynamic stats for any CSV** ← NEW |
 | `POST` | `/api/story/stream/agentic` | **SSE** — Agentic AI story (live streaming) |
 | `POST` | `/api/story/stream/llm` | **SSE** — LLM Generator story (live streaming) |
 | `POST` | `/api/story/scads` | Agentic AI story (non-streaming) |
@@ -156,7 +202,7 @@ Go to **http://localhost:5173** — upload `data/screen_time_data.csv` and explo
 | **Frontend** | React 19, Vite 8, TypeScript 6, Tailwind CSS v4, Recharts |
 | **UI Components** | Radix UI, Lucide React |
 | **Backend** | FastAPI, Python 3.11, pandas |
-| **AI Model** | Google Gemini 3.5 Flash (`google-genai` SDK) |
+| **AI Model** | Google Gemini 3.5 Flash (`google-genai` SDK v2) |
 | **Streaming** | Server-Sent Events (SSE) via `sse-starlette` |
 | **Agent Framework** | LangGraph + LangChain |
 | **Frontend Host** | Vercel → `ai.saiteja.cloud` |
@@ -183,6 +229,18 @@ Start Command:    uvicorn app.main:app --host 0.0.0.0 --port $PORT
 Python Version:   3.11.9  (via backend/.python-version)
 Env Vars:         GEMINI_API_KEY, GEMINI_MODEL, LLM_PROVIDER
 ```
+
+---
+
+## 📂 Supported CSV Formats
+
+| Format | Example Columns | Notes |
+|--------|----------------|-------|
+| Survey / Categorical | Age Group, Device, App Category | Pie + bar charts auto-generated |
+| Numeric / Productivity | screen_time_hours, sleep_hours, score | Histograms + averages |
+| Sales / Finance | Product, Region, Revenue, Month | Any mix works |
+| HR / Employee | Department, Role, Salary, Experience | Any mix works |
+| LLM Instruction | instruction, response | Parsed and summarised |
 
 ---
 
