@@ -54,7 +54,7 @@ export default function App() {
 
   return (
     <ChartProvider>
-    <div className="min-h-screen flex flex-col overflow-x-hidden" style={{ backgroundColor: 'var(--bg)', color: 'var(--text-1)' }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg)', color: 'var(--text-1)' }}>
 
       {/* ── HEADER ── */}
       <header
@@ -169,7 +169,7 @@ export default function App() {
       )}
 
       {/* ── MAIN ── */}
-      <main className="flex-1 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8 lg:space-y-10 overflow-x-hidden">
+      <main className="flex-1 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8 lg:space-y-10">
 
         {/* ── UPLOAD TAB ── */}
         {tab === 'upload' && (
@@ -316,7 +316,7 @@ export default function App() {
 
         {/* ── DASHBOARD TAB ── */}
         {tab === 'dashboard' && (
-          <div className="space-y-5 overflow-hidden">
+          <div className="space-y-5">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Dashboard</h2>
@@ -362,7 +362,7 @@ export default function App() {
 
         {/* ── STORIES TAB ── */}
         {tab === 'stories' && (
-          <div className="space-y-4 overflow-hidden">
+          <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Stories</h2>
