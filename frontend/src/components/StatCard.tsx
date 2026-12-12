@@ -20,7 +20,7 @@ export function StatCard({ label, value, icon, color = 'indigo', sub }: StatCard
 
   return (
     <div
-      className="rounded-2xl border p-6 flex items-start gap-5 transition-all duration-200 hover:-translate-y-1"
+      className="rounded-xl border p-4 sm:p-5 lg:p-6 flex items-start gap-3 sm:gap-4 lg:gap-5 transition-all duration-200 hover:-translate-y-1"
       style={{
         backgroundColor: 'var(--bg-card)',
         borderColor: c.border,
@@ -29,7 +29,7 @@ export function StatCard({ label, value, icon, color = 'indigo', sub }: StatCard
     >
       {/* Icon */}
       <div
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"
+        className="flex h-10 w-10 sm:h-12 sm:w-12 lg:h-14 lg:w-14 shrink-0 items-center justify-center rounded-xl text-xl sm:text-2xl lg:text-3xl"
         style={{ backgroundColor: c.bg }}
       >
         {icon}
@@ -37,14 +37,14 @@ export function StatCard({ label, value, icon, color = 'indigo', sub }: StatCard
 
       {/* Text */}
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold uppercase tracking-widest mb-1.5" style={{ color: 'var(--text-3)' }}>
+        <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-3)' }}>
           {label}
         </p>
-        <p className="text-3xl font-extrabold truncate leading-tight" style={{ color: 'var(--text-1)' }}>
+        <p className="text-xl sm:text-2xl lg:text-3xl font-extrabold truncate leading-tight" style={{ color: 'var(--text-1)' }}>
           {value}
         </p>
         {sub && (
-          <p className="text-sm mt-1" style={{ color: 'var(--text-3)' }}>{sub}</p>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--text-3)' }}>{sub}</p>
         )}
       </div>
     </div>

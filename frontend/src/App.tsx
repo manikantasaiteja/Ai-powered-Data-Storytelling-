@@ -61,7 +61,7 @@ export default function App() {
         className="sticky top-0 z-50 border-b backdrop-blur-md"
         style={{ backgroundColor: 'var(--bg-header)', borderColor: 'var(--border)' }}
       >
-        <div className="mx-auto max-w-[1600px] px-8 h-16 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
 
           {/* Brand */}
           <div className="flex items-center gap-3 shrink-0">
@@ -86,7 +86,7 @@ export default function App() {
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150"
+                className="flex items-center gap-1.5 rounded-lg px-2 sm:px-3 py-1.5 text-sm font-medium transition-all duration-150"
                 style={navCls(t.id)}
                 onMouseEnter={e => {
                   if (tab !== t.id) (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--nav-hover)'
@@ -96,7 +96,7 @@ export default function App() {
                 }}
               >
                 {t.icon}
-                {t.label}
+                <span className="hidden sm:inline">{t.label}</span>
               </button>
             ))}
           </nav>
@@ -169,7 +169,7 @@ export default function App() {
       )}
 
       {/* ── MAIN ── */}
-      <main className="flex-1 mx-auto w-full max-w-[1600px] px-8 py-10 space-y-10">
+      <main className="flex-1 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 space-y-6 sm:space-y-8 lg:space-y-10">
 
         {/* ── UPLOAD TAB ── */}
         {tab === 'upload' && (
@@ -182,7 +182,7 @@ export default function App() {
                 <Sparkles className="h-3.5 w-3.5" />
                 Screen Time &amp; Productivity Intelligence
               </div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-indigo-400 via-violet-400 to-pink-400 bg-clip-text text-transparent leading-tight">
                 Understand how you<br />spend your screen time
               </h1>
               <p className="text-base max-w-md mx-auto" style={{ color: 'var(--text-2)' }}>
@@ -191,7 +191,7 @@ export default function App() {
             </div>
 
             {/* Animated stat teasers */}
-            <div className="animate-slideUp-delay1 grid grid-cols-3 gap-3">
+            <div className="animate-slideUp-delay1 grid grid-cols-3 gap-2 sm:gap-3">
               {[
                 { sticker: '📱', label: 'Avg screen time', value: '6–8 hrs/day',       color: '#6366f1', bg: 'rgba(99,102,241,0.08)'  },
                 { sticker: '⚡', label: 'Productivity drop', value: 'after 4+ hrs',    color: '#f59e0b', bg: 'rgba(245,158,11,0.08)'  },
@@ -319,8 +319,8 @@ export default function App() {
           <div className="space-y-8">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
-                <h2 className="text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Dashboard</h2>
-                <p className="text-base mt-1" style={{ color: 'var(--text-2)' }}>
+                <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Dashboard</h2>
+                <p className="text-sm sm:text-base mt-1" style={{ color: 'var(--text-2)' }}>
                   Dataset overview and interactive visualisations
                   {isDemo && <span className="ml-2 font-medium" style={{ color: '#d97706' }}>(sample data)</span>}
                 </p>
@@ -344,7 +344,7 @@ export default function App() {
             ) : (
               <>
                 {/* Stat cards */}
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 lg:gap-5">
                   <StatCard label="Total Records"       value={summary.total_rows}                          icon="📋" color="indigo" />
                   <StatCard label="Top Age Group"       value={summary.top_age_group}                       icon="👤" color="violet" sub="most respondents" />
                   <StatCard label="Top Device"          value={summary.top_device}                          icon="📱" color="rose"   sub="most used" />
@@ -365,8 +365,8 @@ export default function App() {
           <div className="space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
-                <h2 className="text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Stories</h2>
-                <p className="text-base mt-1" style={{ color: 'var(--text-2)' }}>
+                <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--text-1)' }}>Stories</h2>
+                <p className="text-sm sm:text-base mt-1" style={{ color: 'var(--text-2)' }}>
                   Compare human-written, basic AI, and multi-agent AI narratives
                   {isDemo && <span className="ml-2 font-medium" style={{ color: '#d97706' }}>(demo stories)</span>}
                 </p>
