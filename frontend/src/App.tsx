@@ -77,16 +77,16 @@ export default function App() {
           </div>
 
           {/* Nav tabs — always enabled */}
-          <nav className="flex items-center gap-1">
+          <nav className="flex items-center gap-0.5 sm:gap-1">
             {([
-              { id: 'upload',    label: 'Upload',    icon: <Upload    className="h-3.5 w-3.5" /> },
-              { id: 'dashboard', label: 'Dashboard', icon: <BarChart2 className="h-3.5 w-3.5" /> },
-              { id: 'stories',   label: 'Stories',   icon: <BookOpen  className="h-3.5 w-3.5" /> },
+              { id: 'upload',    label: 'Upload',    icon: <Upload    className="h-4 w-4" /> },
+              { id: 'dashboard', label: 'Dashboard', icon: <BarChart2 className="h-4 w-4" /> },
+              { id: 'stories',   label: 'Stories',   icon: <BookOpen  className="h-4 w-4" /> },
             ] as { id: Tab; label: string; icon: React.ReactNode }[]).map(t => (
               <button
                 key={t.id}
                 onClick={() => setTab(t.id)}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150"
+                className="flex items-center gap-1 rounded-lg px-2 sm:px-3 py-2 text-xs sm:text-sm font-medium transition-all duration-150 whitespace-nowrap"
                 style={navCls(t.id)}
                 onMouseEnter={e => {
                   if (tab !== t.id) (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--nav-hover)'
@@ -96,7 +96,7 @@ export default function App() {
                 }}
               >
                 {t.icon}
-                {t.label}
+                <span className="hidden sm:inline">{t.label}</span>
               </button>
             ))}
           </nav>
