@@ -255,4 +255,20 @@ The repo includes `data/screen_time_data.csv` — 200 survey responses with:
 
 ---
 
+## 📐 Design System
+
+Full design system documentation → [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)
+
+| Topic | Details |
+|-------|---------|
+| **Colors** | CSS variable tokens for dark/light, brand palette, chart colors |
+| **Typography** | Inter font, responsive scale (15px→17px), weight guide |
+| **Spacing** | Responsive padding, border radius, grid systems |
+| **Components** | Button, Card, Badge, Tabs, StatCard, AgentPipeline, StreamingStoryCard |
+| **Animations** | 11 keyframe animations — float, shimmer, orbit, slideUp, confetti |
+| **Responsive** | Mobile-first breakpoints, chart heights, nav behavior |
+| **Themes** | Dark (default) + Light mode via CSS variables |
+
+---
+
 *Built with ❤️ by [Manikanta Saiteja](https://saiteja.cloud)*
