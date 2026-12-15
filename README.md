@@ -271,4 +271,21 @@ Full design system documentation → [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTE
 
 ---
 
+## 🛠️ Development Guide
+
+Full development documentation → [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+
+| Topic | Details |
+|-------|---------|
+| **Architecture** | Request flow, component diagram, data pipeline |
+| **Local Setup** | Step-by-step backend + frontend setup |
+| **API Reference** | All endpoints with request/response examples |
+| **Agent Pipeline** | LangGraph graph, StoryState, quality loop |
+| **SSE Streaming** | Backend generator + frontend reader code |
+| **Dynamic Dashboard** | Column detection logic, extending it |
+| **Deployment** | Vercel + Render + DNS setup |
+| **Troubleshooting** | Common errors and fixes |
+
+---
+
 *Built with ❤️ by [Manikanta Saiteja](https://saiteja.cloud)*
